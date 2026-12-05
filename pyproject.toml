@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photo-scrub"
+version = "0.1.0"
+description = "Remove location and device metadata from photos before sharing them. Local, offline, no uploads."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "photo-scrub contributors" }]
+keywords = ["exif", "gps", "privacy", "photos", "metadata", "jpeg", "png", "webp"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+photo-scrub = "photo_scrub.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
