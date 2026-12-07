@@ -7,6 +7,16 @@ format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic
 Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-07
+
+### Fixed
+
+- `--in-place` scrubbing through a symbolic link replaced the link
+  itself with a regular file and left the actual photo untouched —
+  still carrying its GPS data — while reporting success. In-place
+  writes now resolve symlinks and clean the real file; the link
+  itself is preserved.
+
 ## [0.1.0] - 2026-12-05
 
 First release.
