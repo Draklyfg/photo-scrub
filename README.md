@@ -106,7 +106,10 @@ Everything else — the actual image data — is copied **byte-for-byte**.
 
 ## Safety guarantees
 
-- Originals are never touched unless you pass `--in-place`.
+- Originals are never touched unless you pass `--in-place`. With
+  `--in-place`, a symbolic link is followed to the real photo: the
+  file the link points at is the one that gets cleaned, and the link
+  itself stays a link.
 - Each cleaned file is written to a temporary file, fully re-validated,
   and only then moved into place. A file that fails validation after
   scrubbing is never written.
