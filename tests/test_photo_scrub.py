@@ -235,3 +235,30 @@ def test_cli_unsupported_file_skipped_not_crash(tmp_path):
     assert main(["scrub", str(weird)]) == 0
     assert not (tmp_path / "x.scrubbed.jpg").exists()
     assert main(["check", str(weird)]) == 0
+
+
+# ---------- symlinks ----------
+
+def test_cli_in_place_through_symlink_cleans_the_real_file(tmp_path):
+    import os
+
+    real = tmp_path / "real.jpg"
+    real.write_bytes(build_jpeg(with_gps=True))
+    link = tmp_path / "link.jpg"
+    os.symlink(real, link)
+    assert main(["scrub", "--in-place", str(link)]) == 0
+    # The link survives as a link, and the photo it points at is the
+    # one that got cleaned.
+    assert link.is_symlink()
+    assert core.inspect(real.read_bytes()).has_gps is False
+
+
+def test_cli_in_place_through_symlink_in_scanned_directory(tmp_path):
+    import os
+
+    real = tmp_path / "real.jpg"
+    real.write_bytes(build_jpeg(with_gps=True))
+    os.symlink(real, tmp_path / "alias.jpg")
+    assert main(["scrub", "--in-place", str(tmp_path)]) == 0
+    assert (tmp_path / "alias.jpg").is_symlink()
+    assert core.inspect(real.read_bytes()).has_gps is False
