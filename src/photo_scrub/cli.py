@@ -40,7 +40,10 @@ def _collect_files(paths: list[str], recursive_dirs: bool = True) -> list[Path]:
 
 def _output_path(src: Path, in_place: bool) -> Path:
     if in_place:
-        return src
+        # Write through symlinks: replacing the link itself would leave
+        # the actual photo untouched (still carrying its metadata) and
+        # silently destroy the link, so resolve to the real file.
+        return Path(os.path.realpath(src))
     return src.with_name(f"{src.stem}.scrubbed{src.suffix}")
 
 
